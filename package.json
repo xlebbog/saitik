@@ -1,0 +1,8 @@
+{
+  "name": "reelroom",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Shared Instagram Reel room with realtime sync",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "ws": "^8.18.0" }
+}

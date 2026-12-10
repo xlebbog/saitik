@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7d8ed" />
+    <title>reelroom — смотрим вместе</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="sprites.css" />
+    <link rel="stylesheet" href="sprite-interactions.css" />
+    <link rel="stylesheet" href="stats.css" />
+  </head>
+  <body>
+    <div class="pixel-field" aria-hidden="true"></div>
+    <div class="floating-sprites">
+      <span role="button" tabindex="0" class="pixel-sprite bee bee-a" data-kind="пчёлка" title="пчёлка"><i></i></span><span role="button" tabindex="0" class="pixel-sprite bee bee-b" data-kind="пчёлка" title="пчёлка"><i></i></span>
+      <span role="button" tabindex="0" class="pixel-sprite flower flower-a" data-kind="цветочек" title="цветочек"><i></i></span><span role="button" tabindex="0" class="pixel-sprite flower flower-b" data-kind="цветочек" title="цветочек"><i></i></span>
+      <span role="button" tabindex="0" class="pixel-sprite apple apple-a" data-kind="яблочко" title="яблочко"><i></i></span><span role="button" tabindex="0" class="pixel-sprite apple apple-b" data-kind="яблочко" title="яблочко"><i></i></span>
+      <span role="button" tabindex="0" class="pixel-sprite heart heart-a" data-kind="сердечко" title="сердечко"></span><span role="button" tabindex="0" class="pixel-sprite heart heart-b" data-kind="сердечко" title="сердечко"></span>
+      <span role="button" tabindex="0" class="pixel-sprite sparkle-fly sparkle-a" data-kind="искра" title="искра"></span><span role="button" tabindex="0" class="pixel-sprite sparkle-fly sparkle-b" data-kind="искра" title="искра"></span>
+      <span role="button" tabindex="0" class="pixel-sprite butterfly butterfly-a" data-kind="бабочка" title="бабочка"><i></i></span><span role="button" tabindex="0" class="pixel-sprite mushroom mushroom-a" data-kind="грибочек" title="грибочек"><i></i></span>
+    </div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="reelroom, на главную">
+        <span class="brand-mark">✦</span><span>reelroom</span><span class="brand-dot"></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="sync-pill"><span class="pulse"></span><span id="modeLabel">локальная комната</span></span>
+        <button class="icon-button" id="copyTopRoom" title="Скопировать ссылку на комнату" aria-label="Скопировать ссылку">⌘</button>
+        <div class="avatar">М</div>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="hero-row">
+        <div>
+          <p class="eyebrow"><span class="sparkle">✦</span> soft launch / room <span id="roomCodeTop">A7K2</span></p>
+          <h1>Смотрим вместе,<br /><em>даже если далеко.</em></h1>
+          <p class="hero-copy">Соберите свою уютную комнату для рилсов.<br />Отправьте ссылку, включите экран и ловите реакции друзей.</p>
+        </div>
+        <div class="hero-sticker" aria-hidden="true">
+          <span class="sticker-star">✦</span>
+          <span class="sticker-heart">♥</span>
+          <span class="sticker-word">let's<br /><i>reel</i></span>
+          <span class="sticker-spark">✧</span>
+        </div>
+      </section>
+
+      <section class="room-card">
+        <div class="room-card-head">
+          <div class="room-title-wrap"><span class="room-icon">◒</span><div><h2 id="roomTitle">вечерний скролл</h2><p><span class="room-status-dot"></span><span id="roomStatus">вы в комнате</span> · <span id="memberCount">1</span> участник</p></div></div>
+          <div class="room-head-actions"><button class="text-button" id="renameRoom">переименовать</button><button class="share-button" id="shareRoom">↗ <span>поделиться</span></button></div>
+        </div>
+
+        <div class="room-layout">
+          <div class="stage-wrap">
+            <div class="stage" id="stage">
+              <div class="stage-grid"></div>
+              <div class="empty-stage" id="emptyStage">
+                <div class="play-orb"><span>▶</span></div>
+                <h3>Что сегодня смотрим?</h3>
+                <p>Добавьте ссылку на Reel или<br />покажите свой экран участникам.</p>
+                <div class="stage-actions"><button class="primary-button" id="addReel">＋ добавить Reel</button><button class="secondary-button" id="shareScreen">▣ показать экран</button></div>
+                <small class="permission-note">Работает в Chrome, Edge и Safari 17+ · требуется разрешение браузера</small>
+              </div>
+              <video id="screenVideo" class="screen-video" autoplay playsinline hidden></video>
+              <div id="reelEmbed" class="reel-embed" hidden></div>
+              <div class="stage-overlay"><span id="stageSource">DEMO MODE</span><span id="stageTimer">00:00</span></div>
+            </div>
+            <div class="stage-caption"><span id="nowPlaying">Пока пусто — добавьте что-нибудь для просмотра</span><button class="caption-action" id="clearStage" hidden>очистить</button></div>
+          </div>
+
+          <aside class="side-panel">
+            <div class="panel-block reactions-block"><div class="panel-label">РЕАКЦИИ <span class="label-line"></span><span class="tiny-heart">♥</span></div><div class="reaction-grid" id="reactionGrid"><button data-reaction="💗">💗</button><button data-reaction="😂">😂</button><button data-reaction="🔥">🔥</button><button data-reaction="✨">✨</button><button data-reaction="😭">😭</button><button data-reaction="👏">👏</button></div><p class="reaction-hint">Нажмите — реакция появится у всех</p><div class="pop-stats" id="popStats" aria-live="polite"></div></div>
+            <div class="panel-block people-block"><div class="panel-label">В КОМНАТЕ <span class="label-line"></span><span id="peopleCount">1 / 8</span></div><div class="people-list" id="peopleList"><div class="person"><span class="person-avatar lavender">М</span><span><b>маша</b><small>это вы · host</small></span><i class="mic">♬</i></div><div class="person"><span class="person-avatar peach">?</span><span><b>ждём друзей</b><small>поделитесь ссылкой</small></span></div></div><button class="invite-button" id="inviteButton">＋ пригласить друзей</button></div>
+            <div class="panel-block tip-block"><span class="tip-icon">☼</span><p><b>маленький совет</b><br /><span>Для общего звука включите «поделиться звуком» при выборе экрана.</span></p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="below-grid">
+        <div class="how-card"><div class="panel-label">КАК ЭТО РАБОТАЕТ <span class="label-line"></span><span>♡</span></div><div class="steps"><div><span class="step-num">01</span><b>Создайте комнату</b><small>Ссылка появится<br />автоматически</small></div><div><span class="step-num">02</span><b>Добавьте Reel</b><small>Или поделитесь<br />своим экраном</small></div><div><span class="step-num">03</span><b>Ловите вайб</b><small>Реагируйте вместе<br />в реальном времени</small></div></div></div>
+        <div class="limitations-card"><div class="panel-label">ЧЕСТНО О ТЕХНОЛОГИИ <span class="label-line"></span><span>◌</span></div><p>Публичные Instagram Reels открываются через официальный embed. Instagram может попросить войти в аккаунт или ограничить встраивание — это правило платформы.</p><p>С запущенным сервером комната синхронизируется между устройствами. Если сервер недоступен, включается локальный fallback между вкладками.</p><button id="detailsButton" class="learn-button">узнать больше ↗</button></div>
+      </section>
+      <footer><span>reelroom © 2024</span><span>сделано с <span class="footer-heart">♥</span> для долгих скроллов</span><span>pink mode · v0.1</span></footer>
+    </main>
+
+    <dialog id="reelDialog"><form method="dialog" class="dialog-card"><button class="dialog-close" value="cancel" aria-label="Закрыть">×</button><p class="eyebrow">добавить в комнату</p><h2>Ссылка на Reel</h2><p class="dialog-copy">Вставьте публичную ссылку Instagram Reel. Приватные публикации и аккаунты могут не встраиваться.</p><label for="reelUrl">URL</label><input id="reelUrl" type="url" placeholder="https://www.instagram.com/reel/..." autocomplete="off" required /><p id="urlError" class="form-error" hidden>Похоже, это не ссылка на Instagram Reel.</p><div class="dialog-actions"><button class="secondary-button" value="cancel">отмена</button><button class="primary-button" id="loadReel" value="default">открыть Reel</button></div></form></dialog>
+    <dialog id="nameDialog"><form method="dialog" class="dialog-card"><button class="dialog-close" value="cancel" aria-label="Закрыть">×</button><p class="eyebrow">ваша комната</p><h2>Как назовём этот вайб?</h2><label for="roomName">Название</label><input id="roomName" maxlength="32" value="вечерний скролл" required /><div class="dialog-actions"><button class="secondary-button" value="cancel">отмена</button><button class="primary-button" id="saveName" value="default">сохранить</button></div></form></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="burstLayer" class="burst-layer" aria-hidden="true"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
