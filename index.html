@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="sprites.css" />
     <link rel="stylesheet" href="sprite-interactions.css" />
     <link rel="stylesheet" href="stats.css" />
+    <link rel="stylesheet" href="chat.css" />
   </head>
   <body>
     <div class="pixel-field" aria-hidden="true"></div>
@@ -75,7 +76,8 @@
 
           <aside class="side-panel">
             <div class="panel-block reactions-block"><div class="panel-label">РЕАКЦИИ <span class="label-line"></span><span class="tiny-heart">♥</span></div><div class="reaction-grid" id="reactionGrid"><button data-reaction="💗">💗</button><button data-reaction="😂">😂</button><button data-reaction="🔥">🔥</button><button data-reaction="✨">✨</button><button data-reaction="😭">😭</button><button data-reaction="👏">👏</button></div><p class="reaction-hint">Нажмите — реакция появится у всех</p><div class="pop-stats" id="popStats" aria-live="polite"></div></div>
-            <div class="panel-block people-block"><div class="panel-label">В КОМНАТЕ <span class="label-line"></span><span id="peopleCount">1 / 8</span></div><div class="people-list" id="peopleList"><div class="person"><span class="person-avatar lavender">М</span><span><b>маша</b><small>это вы · host</small></span><i class="mic">♬</i></div><div class="person"><span class="person-avatar peach">?</span><span><b>ждём друзей</b><small>поделитесь ссылкой</small></span></div></div><button class="invite-button" id="inviteButton">＋ пригласить друзей</button></div>
+            <div class="panel-block people-block"><div class="panel-label">В КОМНАТЕ <span class="label-line"></span><span id="peopleCount">1 / 8</span></div><div class="people-list" id="peopleList"><div class="person"><span class="person-avatar lavender" id="myAvatar">М</span><span><b id="myNameLabel">маша</b><small>это вы · host</small></span><i class="mic">♬</i></div><div class="person"><span class="person-avatar peach">?</span><span><b>ждём друзей</b><small>поделитесь ссылкой</small></span></div></div><button class="invite-button" id="inviteButton">＋ пригласить друзей</button></div>
+            <div class="panel-block chat-block"><div class="panel-label">ЧАТ КОМНАТЫ <span class="label-line"></span><span>✎</span></div><div class="chat-messages" id="chatMessages"><div class="chat-empty">Напишите что-нибудь — это увидят все ✦</div></div><form class="chat-form" id="chatForm"><input id="commentInput" maxlength="240" placeholder="сообщение..." autocomplete="off" /><button type="submit" aria-label="Отправить комментарий">↗</button></form></div>
             <div class="panel-block tip-block"><span class="tip-icon">☼</span><p><b>маленький совет</b><br /><span>Для общего звука включите «поделиться звуком» при выборе экрана.</span></p></div>
           </aside>
         </div>
@@ -90,6 +92,7 @@
 
     <dialog id="reelDialog"><form method="dialog" class="dialog-card"><button class="dialog-close" value="cancel" aria-label="Закрыть">×</button><p class="eyebrow">добавить в комнату</p><h2>Ссылка на Reel</h2><p class="dialog-copy">Вставьте публичную ссылку Instagram Reel. Приватные публикации и аккаунты могут не встраиваться.</p><label for="reelUrl">URL</label><input id="reelUrl" type="url" placeholder="https://www.instagram.com/reel/..." autocomplete="off" required /><p id="urlError" class="form-error" hidden>Похоже, это не ссылка на Instagram Reel.</p><div class="dialog-actions"><button class="secondary-button" value="cancel">отмена</button><button class="primary-button" id="loadReel" value="default">открыть Reel</button></div></form></dialog>
     <dialog id="nameDialog"><form method="dialog" class="dialog-card"><button class="dialog-close" value="cancel" aria-label="Закрыть">×</button><p class="eyebrow">ваша комната</p><h2>Как назовём этот вайб?</h2><label for="roomName">Название</label><input id="roomName" maxlength="32" value="вечерний скролл" required /><div class="dialog-actions"><button class="secondary-button" value="cancel">отмена</button><button class="primary-button" id="saveName" value="default">сохранить</button></div></form></dialog>
+    <dialog id="joinDialog"><form method="dialog" class="dialog-card join-card"><p class="eyebrow">добро пожаловать в room <span id="joinRoomCode">A7K2</span></p><h2>Как тебя подписать?</h2><p class="dialog-copy">Имя увидят участники комнаты и оно будет отображаться рядом с твоими комментариями.</p><label for="joinName">Имя</label><input id="joinName" maxlength="24" placeholder="например, лера" autocomplete="nickname" required /><div class="dialog-actions"><button class="primary-button" id="joinButton" value="default">войти в комнату ✦</button></div></form></dialog>
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <div id="burstLayer" class="burst-layer" aria-hidden="true"></div>
     <script src="app.js"></script>
